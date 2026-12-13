@@ -7,15 +7,18 @@ project:
     Self-contained Lean 4 (v4.36.0) formalization of rationalized three-point Terwilliger /
     Schrijver semidefinite programming positivity (BrouwerSDP.terwilliger_ldl and
     BrouwerSDP.schrijver_projection) certifying: (1) a strict upper-bound improvement
-    A(26, 12, 12) <= 82 relative to Andries Brouwer's A(n,d,w) constant-weight binary code
-    table (snapshot December 13, 2026, tightening [54, 83] to [54, 82] via six Johnson
-    stabilizer SDP blocks, a distance-18 neighborhood cardinality cut, and triplet
-    symmetrization with exact cyclic integer score -1,145,424,326 across 120 orbits), and
-    (2) Schrijver's landmark binary code bounds A(17, 6) <= 340 and A(18, 6) <= 680.
-    Includes exact rational Python verification (verify_sdp_v1.py) covering the strict and
-    polished A(26, 12, 12) certificates plus five additional historical Schrijver bounds
-    (A(19,6)<=1280, A(20,8)<=274, A(23,8,11)<=1288, A(22,10,10)<=72, A(24,8,11)<=2142) and
-    rejecting 18/18 certificate mutations.
+    A(26, 12, 12) <= 82 relative to the historical lower/old_upper values [54, 83] recorded in
+    deliverable/brouwer_sdp_updates_v1.csv as transcribed from Andries Brouwer's A(n,d,w)
+    constant-weight binary code table (aeb.win.tue.nl/codes/Andw.html, snapshot December 13,
+    2026; via six Johnson stabilizer SDP blocks, a distance-18 neighborhood cardinality cut, and
+    triplet symmetrization with exact cyclic integer score -1,145,424,326 across 120 orbits),
+    and (2) Schrijver's landmark binary code bounds A(17, 6) <= 340 and A(18, 6) <= 680.
+    Includes exact rational Python verification (deliverable/verify_sdp_v1.py) covering the
+    strict and polished A(26, 12, 12) certificates plus five additional historical Schrijver
+    bounds (A(19,6)<=1280, A(20,8)<=274, A(23,8,11)<=1288, A(22,10,10)<=72, A(24,8,11)<=2142)
+    and rejecting 18/18 certificate mutations (raw third-party HTML snapshots are not
+    redistributed in this repository; standalone verification treats the transcribed CSV bounds
+    as historical inputs).
   authors:
     - "Romain Kocupyr"
   license: "Apache-2.0"
@@ -53,11 +56,12 @@ related_formalizations:
   - id: "https://github.com/RoaminS/brouwer-cw-bounds-lean4"
     relationship: "builds-on"
     note: >-
-      Companion repository certifying 37 additional upper-bound improvements on Brouwer's
-      A(n, d, w) table via strengthened Hahn-polynomial Delsarte LP and Johnson recursion;
-      the present repository extends certification to three-point Terwilliger / Schrijver SDP
-      blocks and adds the strict improvement A(26, 12, 12) <= 82 (38 total Brouwer A(n,d,w)
-      improvements combined).
+      Companion repository certifying 37 additional upper-bound improvements relative to CSV
+      values transcribed from Brouwer's A(n, d, w) table via strengthened Hahn-polynomial
+      Delsarte LP and Johnson recursion; the present repository extends certification to
+      three-point Terwilliger / Schrijver SDP blocks and adds the strict improvement
+      A(26, 12, 12) <= 82 (38 total improvements combined relative to the transcribed CSV
+      snapshots).
 
 automation:
   methods:
@@ -82,10 +86,14 @@ scope:
     index types α, β, ι, ρ in Type 0, covering all finite combinatorial index sets),
     BrouwerSDP.schrijver_projection (positivity of Schrijver bit-difference harmonic
     projections at all degrees), BrouwerSDP.A_26_12_12 (A(26, 12, 12) <= 82, strictly improving
-    83 in Brouwer's 2026-12-13 snapshot), BrouwerSDP.A_17_6 (A(17, 6) <= 340), and
-    BrouwerSDP.A_18_6 (A(18, 6) <= 680). Five additional historical Schrijver certificates in
-    deliverable/sdp_certs_v1.json are verified in exact rational Python only and are not proved
-    inside Lean. No interval is closed, no lower-bound code existence is claimed, and no
+    the historical upper bound 83 recorded in deliverable/brouwer_sdp_updates_v1.csv as
+    transcribed from Brouwer's 2026-12-13 Andw.html snapshot), BrouwerSDP.A_17_6
+    (A(17, 6) <= 340), and BrouwerSDP.A_18_6 (A(18, 6) <= 680). Five additional historical
+    Schrijver certificates in deliverable/sdp_certs_v1.json are verified in exact rational
+    Python only and are not proved inside Lean. Raw third-party HTML files (Andw.html,
+    binary-1.html) are not redistributed in this Apache-2.0 repository (their URLs and SHA-256
+    digests are documented in README.md and deliverable/sdp_certs_v1.json); standalone
+    verification treats the transcribed CSV bounds as historical inputs. No interval is closed, no lower-bound code existence is claimed, and no
     exhaustive bibliographic priority over unmerged literature is claimed. Zero sorry_count and
     empty axioms refer specifically to the checked proof modules (Solution.lean, BrouwerSDP.lean,
     BrouwerSDP/*.lean); Challenge.lean intentionally contains 5 deliberate sorry placeholders
