@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formal Lean 4 Three-Point Terwilliger / Schrijver SDP Bounds: A(26, 12, 12) <= 82, A(17, 6) <= 340, and A(18, 6) <= 680"
+  description: >-
+    Self-contained Lean 4 (v4.36.0) formalization of rationalized three-point Terwilliger /
+    Schrijver semidefinite programming positivity (BrouwerSDP.terwilliger_ldl and
+    BrouwerSDP.schrijver_projection) certifying: (1) a strict upper-bound improvement
+    A(26, 12, 12) <= 82 relative to Andries Brouwer's A(n,d,w) constant-weight binary code
+    table (snapshot December 13, 2026, tightening [54, 83] to [54, 82] via six Johnson
+    stabilizer SDP blocks, a distance-18 neighborhood cardinality cut, and triplet
+    symmetrization with exact cyclic integer score -1,145,424,326 across 120 orbits), and
+    (2) Schrijver's landmark binary code bounds A(17, 6) <= 340 and A(18, 6) <= 680.
+    Includes exact rational Python verification (verify_sdp_v1.py) covering the strict and
+    polished A(26, 12, 12) certificates plus five additional historical Schrijver bounds
+    (A(19,6)<=1280, A(20,8)<=274, A(23,8,11)<=1288, A(22,10,10)<=72, A(24,8,11)<=2142) and
+    rejecting 18/18 certificate mutations.
+  authors:
+    - "Romain Kocupyr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Romain Kocupyr"
+
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["94B65", "05E30", "90C22"]
+
+sources:
+  - title: "New code upper bounds from the Terwilliger algebra and semidefinite programming"
+    authors: ["Alexander Schrijver"]
+    type: "article"
+    relationship: "formalizes"
+    identifier: "https://ir.cwi.nl/pub/14098/14098B.pdf"
+  - title: "Tables of A(n, d, w) and A(n, d)"
+    authors: ["Andries E. Brouwer"]
+    type: "web"
+    relationship: "background"
+    identifier: "https://aeb.win.tue.nl/codes/Andw.html"
+  - title: "Semidefinite programming bounds for constant weight codes"
+    authors: ["Sven C. Polak"]
+    type: "article"
+    relationship: "background"
+    identifier: "arXiv:1703.05171"
+  - title: "Formal Lean 4 Three-Point Terwilliger / Schrijver SDP Bounds (accompanying note paper/PAPER_NOTE.pdf)"
+    authors: ["Romain Kocupyr"]
+    type: "paper"
+    relationship: "formalizes"
+    identifier: "https://github.com/RoaminS/brouwer-terwilliger-sdp-lean4/blob/main/paper/PAPER_NOTE.pdf"
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/RoaminS/brouwer-cw-bounds-lean4"
+    relationship: "builds-on"
+    note: >-
+      Companion repository certifying 37 additional upper-bound improvements on Brouwer's
+      A(n, d, w) table via strengthened Hahn-polynomial Delsarte LP and Johnson recursion;
+      the present repository extends certification to three-point Terwilliger / Schrijver SDP
+      blocks and adds the strict improvement A(26, 12, 12) <= 82 (38 total Brouwer A(n,d,w)
+      improvements combined).
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity + formal-ag-forge + lean-colab-mcp"
+      models:
+        - "Gemini"
+        - "Codex (GPT-6.3 Astra)"
+  tool_setup: >-
+    Terwilliger / Johnson 3-point SDP screening, 75-85 digit rational LDL^T factorization,
+    independent Python exact rational/mutation verification, Lean 4 v4.36.0 / Mathlib fc4f59e5
+    formalization, and inter-family adversarial auditing directed by Romain Kocupyr using
+    Antigravity (Gemini) and Codex (GPT-6.3 Astra).
+
+review:
+  status: "self-assessed"
+
+scope:
+  summary: >-
+    Certifies 5 comparator declarations in Lean 4 v4.36.0 (Challenge.lean / Solution.lean):
+    BrouwerSDP.terwilliger_ldl (general rational LDL^T triple-sum positivity quantified over
+    index types α, β, ι, ρ in Type 0, covering all finite combinatorial index sets),
+    BrouwerSDP.schrijver_projection (positivity of Schrijver bit-difference harmonic
+    projections at all degrees), BrouwerSDP.A_26_12_12 (A(26, 12, 12) <= 82, strictly improving
+    83 in Brouwer's 2026-12-13 snapshot), BrouwerSDP.A_17_6 (A(17, 6) <= 340), and
+    BrouwerSDP.A_18_6 (A(18, 6) <= 680). Five additional historical Schrijver certificates in
+    deliverable/sdp_certs_v1.json are verified in exact rational Python only and are not proved
+    inside Lean. No interval is closed, no lower-bound code existence is claimed, and no
+    exhaustive bibliographic priority over unmerged literature is claimed. Zero sorry_count and
+    empty axioms refer specifically to the checked proof modules (Solution.lean, BrouwerSDP.lean,
+    BrouwerSDP/*.lean); Challenge.lean intentionally contains 5 deliberate sorry placeholders
+    as the Palomar audit surface.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []

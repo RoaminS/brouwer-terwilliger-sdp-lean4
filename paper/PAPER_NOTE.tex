@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+
+\title[Formal Lean 4 Three-Point Terwilliger SDP Bounds]{Formal Lean 4 Three-Point Terwilliger / Schrijver Semidefinite Programming Bounds: $A(26, 12, 12) \le 82$, $A(17, 6) \le 340$, and $A(18, 6) \le 680$}
+
+\author{Romain Kocupyr}
+\date{December 13, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We present a self-contained Lean~4 formalization (Lean~\texttt{v4.36.0}, Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}) of rationalized three-point Terwilliger / Schrijver semidefinite programming positivity (\texttt{BrouwerSDP.terwilliger\_ldl} over \texttt{Type 0} index sets and \texttt{BrouwerSDP.schrijver\_projection} for bit-difference harmonic projections at arbitrary degree). Applying six Johnson-stabilizer SDP blocks in exact integer $LDL^\top$ form together with a distance-$18$ neighborhood cardinality cut and triplet symmetrization (cyclic integer score $-1{,}145{,}424{,}326$ across 120 orbits), we prove in Lean~4 the strict upper bound $A(26, 12, 12) \le 82$, tightening the interval $[54, 83]$ to $[54, 82]$ relative to Andries Brouwer's public constant-weight code table (\texttt{aeb.win.tue.nl/codes/Andw.html}, snapshot December 13, 2026). We also certify Schrijver's landmark binary code bounds $A(17, 6) \le 340$ and $A(18, 6) \le 680$ inside Lean~4, and provide exact rational Python certificates for five additional historical Schrijver bounds. All five comparator declarations in \texttt{Solution.lean} verify with zero \texttt{sorry} and strictly standard axioms \texttt{\{propext, Classical.choice, Quot.sound\}}, outside the five deliberate challenge placeholders in \texttt{Challenge.lean}.
+\end{abstract}
+
+\maketitle
+
+\section{Three-Point Rational $LDL^\top$ Positivity and Certified Bounds}
+
+For a finite code $C \subseteq \{0, 1\}^n$ and rational block factors $L \colon B \times R \to \mathbb{Q}$ with nonnegative diagonal weights $D \colon R \to \mathbb{Q}_{\ge 0}$, the triple-sum quadratic form
+\[
+  \operatorname{triLDL}(C, R, B, I, D, L, \varphi)
+  \;:=\;
+  \sum_{x, y, z \in C} \sum_{r \in R} \sum_{i \in I}
+    D_r \Bigl(\sum_{b \in B} L_{b, r} \varphi(x, y, b, i)\Bigr)\Bigl(\sum_{b \in B} L_{b, r} \varphi(x, z, b, i)\Bigr)
+\]
+is nonnegative by factoring the inner sum over $(y, z) \in C^2$ into a weighted sum of squares (\texttt{BrouwerSDP.terwilliger\_ldl}, quantified over finite index types in \texttt{Type 0}). Specializing $\varphi$ to degree-$k$ bit-difference harmonic characters yields \texttt{BrouwerSDP.schrijver\_projection}, valid at all degrees $k \ge 0$ without invoking floating-point solvers or abstract $C^*$-algebra machinery.
+
+\begin{theorem}[Certified three-point SDP code bounds; \texttt{A\_26\_12\_12}, \texttt{A\_17\_6}, \texttt{A\_18\_6}]\label{thm:sdp}
+\begin{enumerate}
+  \item Every binary constant-weight code of length $26$, minimum distance $12$, and weight $12$ satisfies $|C| \le 82$ (strictly tightening $83$ in Brouwer's December 13, 2026 table \cite{Brouwer}, via six Johnson-stabilizer $LDL^\top$ SDP blocks and a distance-$18$ neighborhood cardinality cut).
+  \item Every unrestricted binary code of length $17$ (resp.\ $18$) and minimum distance $6$ satisfies $|C| \le 340$ (resp.\ $|C| \le 680$), certifying Schrijver's 2005 bounds \cite{Schrijver2005} inside Lean~4.
+\end{enumerate}
+\end{theorem}
+
+Combined with our companion formalization \texttt{RoaminS/brouwer-cw-bounds-lean4} (37 strengthened Delsarte LP + Johnson bounds), this yields 38 Lean~4 certified upper-bound improvements on Brouwer's $A(n, d, w)$ table. Five additional historical Schrijver bounds ($A(19,6)\le 1280$, $A(20,8)\le 274$, $A(23,8,11)\le 1288$, $A(22,10,10)\le 72$, $A(24,8,11)\le 2142$) are checked in exact rational Python only and are outside the Lean proofs. No interval is closed and no exhaustive bibliographic priority claim is made.
+
+\section{Reproducible Verification}
+
+The repository pins Lean~\texttt{v4.36.0} and Mathlib~\texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842} (\texttt{Challenge.lean}: 49 lines / 2.45~KiB with 5 deliberate \texttt{sorry} placeholders). Verification is reproduced via \texttt{lake exe cache get}, \texttt{lake build}, \texttt{lake comparator --config comparator.json}, and \texttt{python3 -B deliverable/verify\_sdp\_v1.py} (checking the strict and polished $A(26, 12, 12)$ certificates, the five historical rational certificates, and rejecting 18/18 mutations).
+
+\begin{thebibliography}{3}
+\bibitem{Schrijver2005}
+A.~Schrijver, \emph{New code upper bounds from the Terwilliger algebra and semidefinite programming}, IEEE Trans.\ Inform.\ Theory \textbf{51} (2005), 2859--2866.
+
+\bibitem{Polak2018}
+S.~C.~Polak, \emph{Semidefinite programming bounds for constant weight codes}, IEEE Trans.\ Inform.\ Theory \textbf{65} (2019), 28--38, arXiv:1703.05171.
+
+\bibitem{Brouwer}
+A.~E.~Brouwer, \emph{Tables of $A(n, d, w)$ and $A(n, d)$}, online database at \url{https://aeb.win.tue.nl/codes/Andw.html} (consulted December 13, 2026).
+\end{thebibliography}
+
+\end{document}

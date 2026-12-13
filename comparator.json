@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BrouwerSDP.terwilliger_ldl",
+    "BrouwerSDP.A_26_12_12",
+    "BrouwerSDP.A_17_6",
+    "BrouwerSDP.A_18_6",
+    "BrouwerSDP.schrijver_projection"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
